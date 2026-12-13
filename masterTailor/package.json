@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "serve": "http-server"
+    "serve": "http-server ./dist --open"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

@@ -1,5 +1,43 @@
 @import "tailwindcss";
 
+.itemContainer {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+
+.projectContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  place-content: center;
+  place-items: center;
+  flex-shrink: 1;
+  
+  width: fit-content;
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.app {
+  display:flex;
+  flex-direction: row;
+  justify-content: right;
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
