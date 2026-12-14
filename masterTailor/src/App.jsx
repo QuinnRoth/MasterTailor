@@ -2,8 +2,8 @@ import { useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
-import addIcon from './assets/add.png'
-import removeIcon from './assets/remove.png'
+import addIcon from './assets/add.svg'
+import removeIcon from './assets/remove.svg'
 import './App.css'
 
 
@@ -133,7 +133,7 @@ function MasterItemContainer( {item, resumeItems, onAddItem, onRemoveItem} ){
   );
 
   return (
-    <div className="masterItemContainer">
+    <div className={`masterItemContainer ${isInResume ? "inResume" : ""}`}>
       {isInResume ? (
         <RemoveFromResumeBtn 
           onClick = {() => onRemoveItem(item)}
@@ -230,6 +230,7 @@ export default function App() {
   const [items, setItems] = useState(ITEMS);
   const [nextId, setNextId] = useState(6);
   const [resumeItems, setResumeItems] = useState([])
+  const [outline, setOutline] = useState(false)
 
   function AddNewItem(item) {
     
@@ -255,7 +256,6 @@ export default function App() {
       endDate: item.endDate,
       bulletPoints: item.bulletPoints
     };
-
     setResumeItems( prevItems => [...prevItems, newItem]);
   }
 
