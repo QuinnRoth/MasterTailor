@@ -9,20 +9,27 @@
   border: 2px solid transparent;
   transition: border-color 0.3s;
   margin-bottom: 10px;
-  width: 20%;
+  width: auto;
 }
 
-.projectContainer {
+.masterItemContainer{
+  display: flex;
+  flex-direction: row;
+  width: auto;
+}
+
+.masterContainer {
   display: flex;
   flex-direction: column;
+  grid-column: 3;
+  justify-self: end;
   gap: 10px;
-  place-content: center;
   place-items: center;
   flex-shrink: 1;
   overflow-y: auto;
 
   max-height: 100dvh;
-  width: fit-content;
+  width: 80%;
   font-size: 16px;
   padding: 5px 10px;
   border-radius: 5px;
@@ -34,10 +41,43 @@
   box-shadow: var(--shadow);
 }
 
+.resumeContainer {
+  display: flex;
+  flex-direction: column;
+  grid-column: 2;
+  gap: 10px;
+  place-items: center;
+  flex-shrink: 1;
+  overflow-y: auto;
+  
+  max-height: 100dvh;
+  height: 100dvh;
+  width: 100%;
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.remove {
+  height: 18px;
+  width: 18px;
+}
+
+.add {
+  height: 18px;
+  width: 18px;
+}
+
 .app {
-  display:flex;
-  flex-direction: row;
-  justify-content: right;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
   height: 100%;
 }
 

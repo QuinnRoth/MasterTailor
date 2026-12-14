@@ -2,6 +2,8 @@ import { useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
+import addIcon from './assets/add.png'
+import removeIcon from './assets/remove.png'
 import './App.css'
 
 
@@ -13,7 +15,7 @@ function Item(type, title, startDate, endDate, bulletPoints){
   this.bulletPoints = bulletPoints;
 }
 
-function AddItemBtn({ onClick }) {
+function AddNewItemBtn({ onClick }) {
   return (
     <button
       className="addBtn"
@@ -24,7 +26,7 @@ function AddItemBtn({ onClick }) {
   );
 }
 
-function NewItemContainer({ onAddItem }) {
+function NewItemContainer({ onAddNewItem }) {
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -36,7 +38,7 @@ function NewItemContainer({ onAddItem }) {
       .split('\n')
       .filter(point => point.trim() !== '');
 
-    onAddItem(data);
+    onAddNewItem(data);
 
     event.target.reset();
   }
@@ -103,9 +105,53 @@ function BPTable( {bulletPoints} ){
   );
 }
 
+function AddToResumeBtn({ onClick }){
+  return (
+    <button
+      className="addBtn"
+      onClick={onClick}
+    >
+      <img className="add" src={addIcon} alt='Add to Resume'/>
+    </button>
+  );
+}
+
+function RemoveFromResumeBtn({ onClick }){
+  return (
+    <button
+      className="removeBtn"
+      onClick={onClick}
+    >
+      <img className="remove" src={removeIcon} alt="Remove from Resume" />
+    </button>
+  );
+}
+
+function MasterItemContainer( {item, resumeItems, onAddItem, onRemoveItem} ){
+  const isInResume = resumeItems.some(
+    resumeItem => resumeItem.id === item.id
+  );
+
+  return (
+    <div className="masterItemContainer">
+      {isInResume ? (
+        <RemoveFromResumeBtn 
+          onClick = {() => onRemoveItem(item)}
+        />
+      ) : (
+        <AddToResumeBtn 
+          onClick= {() => onAddItem(item)}
+        /> 
+      )}
+      
+      <ItemContainer item={item}/>
+    </div>
+  )
+}
+
 function ItemContainer( {item} ){
   return (
-    <div class="itemContainer"> 
+    <div className="itemContainer"> 
       <h3>
         {item.title}
       </h3>
@@ -116,26 +162,30 @@ function ItemContainer( {item} ){
 }
 
 
-function ItemTable({ items, onAddItem }) {
+function MasterContainer({ items, resumeItems, onAddNewItem, onAddItem, onRemoveItem }) {
 
   const [showForm, setShowForm] = useState(false);
 
   return (
-    <div class="projectContainer">
+    <div className="masterContainer">
       <h2>Projects</h2>
 
-      {items.map((item, index) => (
-        <ItemContainer key={index} item={item} />
+      {items.map(item => (
+        <MasterItemContainer 
+          key={item.id}
+          item={item}
+          resumeItems={resumeItems}
+          onAddItem={onAddItem}
+          onRemoveItem={onRemoveItem} />  
       ))}
 
-      <AddItemBtn
+      <AddNewItemBtn
         onClick={() => setShowForm(!showForm)}
       />
-
       {showForm && (
         <NewItemContainer
-          onAddItem={(item) => {
-            onAddItem(item);
+          onAddNewItem={(item) => {
+            onAddNewItem(item);
             setShowForm(false);
           }}
         />
@@ -144,14 +194,14 @@ function ItemTable({ items, onAddItem }) {
   );
 }
 
-function Resume( {items} ){
+function ResumeContainer( {resumeItems} ){
 
   return (
-      <div class="projectContainer">
+      <div className="resumeContainer">
         <h2>Projects</h2>
 
-        {items.map((item, index) => (
-          <ItemContainer key={index} item={item} />
+        {resumeItems.map(item => (
+          <ItemContainer key={item.id} item={item} />
         ))}
       </div>
     );
@@ -159,28 +209,32 @@ function Resume( {items} ){
 }
 
 const ITEMS = [
-  {type: "Project", title: "Project 1", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
+  {id: 1, type: "Project", title: "Project 1", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
   "dowijdoiaw idjwoaidjawo iodwjoi djawo", 
   "dwoidjoiaw dwjiadj idwi d iodja idjwd diwajodiwaj diowjdoiwajdwa"]},
-  {type: "Project", title: "Project 2", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
+  {id: 2, type: "Project", title: "Project 2", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
   "dowijdoiaw idjwoaidjawo iodwjoi djawo", 
   "dwoidjoiaw dwjiadj idwi d iodja idjwd diwajodiwaj diowjdoiwajdwa"]},
-  {type: "Project", title: "Project 3", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
+  {id: 3, type: "Project", title: "Project 3", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
   "dowijdoiaw idjwoaidjawo iodwjoi djawo", 
   "dwoidjoiaw dwjiadj idwi d iodja idjwd diwajodiwaj diowjdoiwajdwa"]},
-  {type: "Project", title: "Project 4", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
+  {id: 4, type: "Project", title: "Project 4", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
   "dowijdoiaw idjwoaidjawo iodwjoi djawo", 
   "dwoidjoiaw dwjiadj idwi d iodja idjwd diwajodiwaj diowjdoiwajdwa"]},
-  {type: "Project", title: "Project 5", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
+  {id: 5, type: "Project", title: "Project 5", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
   "dowijdoiaw idjwoaidjawo iodwjoi djawo", 
   "dwoidjoiaw dwjiadj idwi d iodja idjwd diwajodiwaj diowjdoiwajdwa"]}
 ];
 
 export default function App() {
   const [items, setItems] = useState(ITEMS);
+  const [nextId, setNextId] = useState(6);
+  const [resumeItems, setResumeItems] = useState([])
 
-  function AddItem(item) {
+  function AddNewItem(item) {
+    
     const newItem = {
+      id: nextId,
       type: item.type,
       title: item.title,
       startDate: item.startDate,
@@ -189,16 +243,38 @@ export default function App() {
     };
 
     setItems( prevItems => [...prevItems, newItem]);
+    setNextId(prevId => prevId+1);
+  }
+
+  function AddItem(item) {
+    const newItem = {
+      id: item.id,
+      type: item.type,
+      title: item.title,
+      startDate: item.startDate,
+      endDate: item.endDate,
+      bulletPoints: item.bulletPoints
+    };
+
+    setResumeItems( prevItems => [...prevItems, newItem]);
+  }
+
+  function RemoveItem(item) {
+    setResumeItems(prevItems => 
+      prevItems.filter(i => i.id !== item.id));
   }
 
   return (
-    <div class="app">
-      <Resume
-      items={items}
+    <div className="app">
+      <ResumeContainer
+      resumeItems={resumeItems}
       />
-      <ItemTable
+      <MasterContainer
         items={items}
+        resumeItems={resumeItems}
+        onAddNewItem={AddNewItem}
         onAddItem={AddItem}
+        onRemoveItem={RemoveItem}
       />
     </div>
   );
