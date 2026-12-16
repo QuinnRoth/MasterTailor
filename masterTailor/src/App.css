@@ -4,10 +4,30 @@
   font-size: 16px;
   border-radius: 5px;
   color: var(--text);
-  background: var(--accent-bg);
   border: 2px solid transparent;
   transition: border-color 0.3s;
   width: auto;
+}
+
+.removeBtn {
+
+  height: 25px;
+  width: 25px;
+  flex-shrink: 0;
+  margin-right: 14px;
+}
+
+.addBtn {
+  
+  height: fit-content;
+  width: fit-content;
+  flex-shrink: 0;
+  margin-right: 14px;
+}
+
+.add {
+  width: 25px;
+  height: 25px;
 }
 
 .masterItemContainer{
@@ -16,7 +36,11 @@
   width: auto;
   padding: 4px;
   border: 2px solid transparent;
-  border-radius: 8px;  
+  border-radius: 8px;
+
+  &:hover{
+    background-color: var(--accent-bg);
+  }
 }
 
 .masterItemContainer.inResume {
@@ -26,7 +50,6 @@
 .masterContainer {
   display: flex;
   flex-direction: column;
-  grid-column: 3;
   justify-self: end;
   gap: 10px;
   place-items: center;
@@ -34,12 +57,12 @@
   overflow-y: auto;
 
   max-height: 100dvh;
-  width: 80%;
+  width: 100%;
   font-size: 16px;
   padding: 5px 10px;
   border-radius: 5px;
   color: var(--text);
-  background: var(--accent-bg);
+  background: var(--bg);
   border: 2px solid transparent;
   transition: border-color 0.3s;
   margin-bottom: 24px;
@@ -49,7 +72,6 @@
 .resumeContainer {
   display: flex;
   flex-direction: column;
-  grid-column: 2;
   gap: 10px;
   place-items: center;
   flex-shrink: 1;
@@ -62,29 +84,40 @@
   padding: 5px 10px;
   border-radius: 5px;
   color: var(--text);
-  background: var(--accent-bg);
+  background: var(--bg);
   border: 2px solid transparent;
   transition: border-color 0.3s;
   margin-bottom: 24px;
   box-shadow: var(--shadow);
 }
 
-.remove {
-  height: 25px;
-  width: 25px;
-  flex-shrink: 0;
-}
+.jobInputContainer {
+  display: flex;
+  flex-direction: column;
+  justify-self: start;
+  gap: 10px;
+  place-items: center;
+  flex-shrink: 1;
 
-.add {
-  height: 25px;
-  width: 25px;
-  flex-shrink: 0;
+  max-height: 100dvh;
+  width: 100%;
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
 }
 
 .app {
-  display:grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
+  display:flex;
+  flex-direction: row;
+  align-items:center;
+  justify-content: space-between;
+  gap: 20px;
   height: 100%;
 }
 

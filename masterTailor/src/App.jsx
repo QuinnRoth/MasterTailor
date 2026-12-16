@@ -4,6 +4,7 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import addIcon from './assets/add.svg'
 import removeIcon from './assets/remove.svg'
+
 import './App.css'
 
 
@@ -80,9 +81,9 @@ function NewItemContainer({ onAddNewItem }) {
 
 function BPRow( {bulletPoint} ){
   return (
-    <tr>
-      <td>{bulletPoint}</td>
-    </tr>
+    
+      <tr>{bulletPoint}</tr>
+    
   );
 }
 
@@ -208,6 +209,40 @@ function ResumeContainer( {resumeItems} ){
 
 }
 
+function JobInput( {onDescSubmit} ){
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    const formData = new FormData(event.target);
+    const data = Object.fromEntries(formData.entries());
+
+    onDescSubmit(data);
+
+    event.target.reset();
+
+  }
+
+  return(
+    <form onSubmit={handleSubmit}>
+      <textarea className='jobTextArea' placeholder='Paste the job description here.' name='desc' required />
+      <input className='jobSubmitBtn' type='submit' value='Submit'/>
+    </form>
+  )
+}
+
+function JobInputContainer( {onDescSubmit} ){
+
+  return (
+    <div className='jobInputContainer'>
+      <h2>Tailor Your Resume</h2>
+      <JobInput
+        onDescSubmit={(data) => {onDescSubmit(data);}}
+      />
+    </div>
+  )
+}
+
 const ITEMS = [
   {id: 1, type: "Project", title: "Project 1", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
   "dowijdoiaw idjwoaidjawo iodwjoi djawo", 
@@ -227,10 +262,9 @@ const ITEMS = [
 ];
 
 export default function App() {
-  const [items, setItems] = useState(ITEMS);
+  const [items, setItems] = useState([]);
   const [nextId, setNextId] = useState(6);
   const [resumeItems, setResumeItems] = useState([])
-  const [outline, setOutline] = useState(false)
 
   function AddNewItem(item) {
     
@@ -264,8 +298,43 @@ export default function App() {
       prevItems.filter(i => i.id !== item.id));
   }
 
+  async function SendDesc(jobDesc) {
+    try {
+      const response = await fetch("/api/tailor-resume", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          jobDescription: jobDesc.desc,
+          items: items
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to tailor resume.");
+      }
+
+      const result = await response.json();
+
+      // Convert the returned IDs into resume items.
+      const recommendedItems = result.ids
+        .map(id => items.find(item => item.id === id))
+        .filter(item => item !== undefined);
+
+      setResumeItems(recommendedItems);
+
+    } catch (error) {
+      console.error("Error tailoring resume:", error);
+      alert("Could not tailor your resume. Check the console for details.");
+    }
+  }
+
   return (
     <div className="app">
+      <JobInputContainer
+        onDescSubmit={SendDesc}
+      />
       <ResumeContainer
       resumeItems={resumeItems}
       />
