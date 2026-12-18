@@ -1,20 +1,12 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import addIcon from './assets/add.svg'
 import removeIcon from './assets/remove.svg'
 
+
 import './App.css'
-
-
-function Item(type, title, startDate, endDate, bulletPoints){
-  this.type = type;
-  this.title = title;
-  this.startDate = startDate;
-  this.endDate = endDate;
-  this.bulletPoints = bulletPoints;
-}
 
 function AddNewItemBtn({ onClick }) {
   return (
@@ -38,7 +30,7 @@ function NewItemContainer({ onAddNewItem }) {
     data.bulletPoints = data.bulletPoints
       .split('\n')
       .filter(point => point.trim() !== '');
-
+    
     onAddNewItem(data);
 
     event.target.reset();
@@ -59,12 +51,14 @@ function NewItemContainer({ onAddNewItem }) {
       />
 
       <input
-        type="date"
+        type="text"
+        placeholder='Start Date'
         name="startDate"
       />
 
       <input
-        type="date"
+        type="text"
+        placeholder='End Date'
         name="endDate"
       />
 
@@ -79,30 +73,16 @@ function NewItemContainer({ onAddNewItem }) {
   );
 }
 
-function BPRow( {bulletPoint} ){
-  return (
-    
-      <tr>{bulletPoint}</tr>
-    
-  );
-}
-
 function BPTable( {bulletPoints} ){
-  const rows = [];
-
-  bulletPoints.forEach((bulletPoint, index) => {
-    rows.push(
-      <BPRow key={index} bulletPoint={bulletPoint} />
-    );
-  });
-
+  
   return (
-    <table>
-      <tbody>
-        {rows}
-      </tbody>
-    </table>
-
+   <ul>
+      {bulletPoints.map((bulletPoint, index) => (
+        <li key={index}>
+          {bulletPoint}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -153,9 +133,10 @@ function MasterItemContainer( {item, resumeItems, onAddItem, onRemoveItem} ){
 function ItemContainer( {item} ){
   return (
     <div className="itemContainer"> 
-      <h3>
-        {item.title}
-      </h3>
+      <div style={{display:"flex", justifyContent:"space-between"}}>
+        <b>{item.title}</b>
+        <b>{item.dates}</b>
+      </div>
         <BPTable bulletPoints={item.bulletPoints} />
     </div>
     
@@ -244,41 +225,65 @@ function JobInputContainer( {onDescSubmit} ){
 }
 
 const ITEMS = [
-  {id: 1, type: "Project", title: "Project 1", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
-  "dowijdoiaw idjwoaidjawo iodwjoi djawo", 
-  "dwoidjoiaw dwjiadj idwi d iodja idjwd diwajodiwaj diowjdoiwajdwa"]},
-  {id: 2, type: "Project", title: "Project 2", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
-  "dowijdoiaw idjwoaidjawo iodwjoi djawo", 
-  "dwoidjoiaw dwjiadj idwi d iodja idjwd diwajodiwaj diowjdoiwajdwa"]},
-  {id: 3, type: "Project", title: "Project 3", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
-  "dowijdoiaw idjwoaidjawo iodwjoi djawo", 
-  "dwoidjoiaw dwjiadj idwi d iodja idjwd diwajodiwaj diowjdoiwajdwa"]},
-  {id: 4, type: "Project", title: "Project 4", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
-  "dowijdoiaw idjwoaidjawo iodwjoi djawo", 
-  "dwoidjoiaw dwjiadj idwi d iodja idjwd diwajodiwaj diowjdoiwajdwa"]},
-  {id: 5, type: "Project", title: "Project 5", startDate:"Jul 2024", endDate:"Mar 2026", bulletPoints:["djwdjawoi djwadjoiawjd djwaiodjawiodjawdawiojd  wij da",
-  "dowijdoiaw idjwoaidjawo iodwjoi djawo", 
-  "dwoidjoiaw dwjiadj idwi d iodja idjwd diwajodiwaj diowjdoiwajdwa"]}
+  {id: 1, type: "Project", title: "Example Project", dates: "Jan 2000 - Present", 
+    bulletPoints:[
+      "\u2022 This is an example project.",
+      "\u2022 Add your own by clicking the Add Project button below.", 
+      "\u2022 Paste the job description into the left section and we will pick your most relevant projects"
+    ]},
 ];
 
+
 export default function App() {
-  const [items, setItems] = useState([]);
-  const [nextId, setNextId] = useState(6);
-  const [resumeItems, setResumeItems] = useState([])
+
+  const [items, setItems] = useState(() => {
+    const savedItems = localStorage.getItem("items");
+
+    return savedItems
+      ? JSON.parse(savedItems)
+      : ITEMS;
+  });
+  const [nextId, setNextId] = useState(() => {
+    const savedItems = localStorage.getItem("items");
+    const parsedItems = savedItems ? JSON.parse(savedItems) : ITEMS;
+
+    return parsedItems.length > 0
+      ? Math.max(...parsedItems.map(item => item.id)) + 1
+      : 1;
+  });
+
+  const [resumeItems, setResumeItems] = useState(() => {
+    const savedResumeItems = localStorage.getItem("resumeItems");
+
+    return savedResumeItems
+      ? JSON.parse(savedResumeItems)
+      : "";
+    
+  })
+
+  useEffect(() => {
+    localStorage.setItem("items", JSON.stringify(items));
+  }, [items]);
+
+  useEffect(() => {
+    localStorage.setItem("resumeItems", JSON.stringify(resumeItems));
+  }, [resumeItems])
 
   function AddNewItem(item) {
+
+    const dates = `${item.startDate}-${item.endDate}`;
     
     const newItem = {
       id: nextId,
       type: item.type,
       title: item.title,
-      startDate: item.startDate,
-      endDate: item.endDate,
+      dates: dates,
       bulletPoints: item.bulletPoints
     };
 
     setItems( prevItems => [...prevItems, newItem]);
     setNextId(prevId => prevId+1);
+    
   }
 
   function AddItem(item) {
@@ -286,8 +291,7 @@ export default function App() {
       id: item.id,
       type: item.type,
       title: item.title,
-      startDate: item.startDate,
-      endDate: item.endDate,
+      dates:item.dates,
       bulletPoints: item.bulletPoints
     };
     setResumeItems( prevItems => [...prevItems, newItem]);

@@ -54,6 +54,9 @@ app.post("/api/tailor-resume", async (req, res) => {
     const interaction = await ai.interactions.create({
       model: "gemini-4-hydrogen",
       input,
+      generation_config:{
+        thinking_level: "low",
+      },
       system_instruction: prompt,
       response_format: {
         type: "text",

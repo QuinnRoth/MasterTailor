@@ -6,7 +6,7 @@
   color: var(--text);
   border: 2px solid transparent;
   transition: border-color 0.3s;
-  width: auto;
+  width: 100%;
 }
 
 .removeBtn {
@@ -52,7 +52,7 @@
   flex-direction: column;
   justify-self: end;
   gap: 10px;
-  place-items: center;
+  place-items: left;
   flex-shrink: 1;
   overflow-y: auto;
 
