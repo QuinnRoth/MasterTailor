@@ -14,7 +14,7 @@ function AddNewItemBtn({ onClick }) {
       className="addBtn"
       onClick={onClick}
     >
-      Add Item
+      <img className="add" src={addIcon} alt='Add New Project'/>
     </button>
   );
 }
@@ -89,7 +89,7 @@ function BPTable( {bulletPoints} ){
 function AddToResumeBtn({ onClick }){
   return (
     <button
-      className="addBtn"
+      className="addBtn resume"
       onClick={onClick}
     >
       <img className="add" src={addIcon} alt='Add to Resume'/>
@@ -100,7 +100,7 @@ function AddToResumeBtn({ onClick }){
 function RemoveFromResumeBtn({ onClick }){
   return (
     <button
-      className="removeBtn"
+      className="removeBtn resume"
       onClick={onClick}
     >
       <img className="remove" src={removeIcon} alt="Remove from Resume" />
@@ -130,9 +130,9 @@ function MasterItemContainer( {item, resumeItems, onAddItem, onRemoveItem} ){
   )
 }
 
-function ItemContainer( {item} ){
-  return (
-    <div className="itemContainer"> 
+function ItemContainer( {item, className = ''} ){
+  return (  
+    <div className={`base-class ${className}`.trim()}> 
       <div style={{display:"flex", justifyContent:"space-between"}}>
         <b>{item.title}</b>
         <b>{item.dates}</b>
@@ -177,17 +177,16 @@ function MasterContainer({ items, resumeItems, onAddNewItem, onAddItem, onRemove
 }
 
 function ResumeContainer( {resumeItems} ){
-
   return (
       <div className="resumeContainer">
         <h2>Projects</h2>
-
+        <div className="resumeProjects"> 
         {resumeItems.map(item => (
-          <ItemContainer key={item.id} item={item} />
+          <ItemContainer key={item.id} item={item} className="resume"/>
         ))}
+        </div>
       </div>
     );
-
 }
 
 function JobInput( {onDescSubmit} ){

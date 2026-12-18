@@ -10,22 +10,39 @@
 }
 
 .removeBtn {
-
-  height: 25px;
-  width: 25px;
+  display: flex;
+  height: auto;
+  width: auto;
   flex-shrink: 0;
+  justify-content: center;
   margin-right: 14px;
 }
 
 .addBtn {
-  
-  height: fit-content;
-  width: fit-content;
+  display: flex;
+  height: auto;
+  width: auto;
+  justify-content: center;
   flex-shrink: 0;
   margin-right: 14px;
 }
 
+.addBtn.resume {
+  flex-direction: column;
+  justify-content: center
+}
+
+.removeBtn.resume {
+    flex-direction: column;
+    justify-content: center
+}
+
 .add {
+  width: 25px;
+  height: 25px;
+}
+
+.remove {
   width: 25px;
   height: 25px;
 }
@@ -89,6 +106,12 @@
   transition: border-color 0.3s;
   margin-bottom: 24px;
   box-shadow: var(--shadow);
+}
+
+.resumeProjects {
+  display:grid;
+  grid-template-columns: auto;
+
 }
 
 .jobInputContainer {
