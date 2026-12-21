@@ -4,6 +4,7 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import addIcon from './assets/add.svg'
 import removeIcon from './assets/remove.svg'
+import deleteIcon from './assets/delete.svg'
 
 
 import './App.css'
@@ -108,7 +109,18 @@ function RemoveFromResumeBtn({ onClick }){
   );
 }
 
-function MasterItemContainer( {item, resumeItems, onAddItem, onRemoveItem} ){
+function DeleteBtn({ onClick }){
+  return (
+    <button
+      className='deleteBtn'
+      onClick={onClick}
+      >
+        <img className="delete" src={deleteIcon} alt="Delete" />
+      </button>
+  )
+}
+
+function MasterItemContainer( {item, resumeItems, onAddItem, onRemoveItem, onDeleteItem} ){
   const isInResume = resumeItems.some(
     resumeItem => resumeItem.id === item.id
   );
@@ -124,6 +136,7 @@ function MasterItemContainer( {item, resumeItems, onAddItem, onRemoveItem} ){
           onClick= {() => onAddItem(item)}
         /> 
       )}
+      <DeleteBtn onClick = {() => onDeleteItem(item)}/>
       
       <ItemContainer item={item}/>
     </div>
@@ -144,7 +157,7 @@ function ItemContainer( {item, className = ''} ){
 }
 
 
-function MasterContainer({ items, resumeItems, onAddNewItem, onAddItem, onRemoveItem }) {
+function MasterContainer({ items, resumeItems, onAddNewItem, onAddItem, onRemoveItem, onDeleteItem }) {
 
   const [showForm, setShowForm] = useState(false);
 
@@ -158,7 +171,8 @@ function MasterContainer({ items, resumeItems, onAddNewItem, onAddItem, onRemove
           item={item}
           resumeItems={resumeItems}
           onAddItem={onAddItem}
-          onRemoveItem={onRemoveItem} />  
+          onRemoveItem={onRemoveItem}
+          onDeleteItem={onDeleteItem} />  
       ))}
 
       <AddNewItemBtn
@@ -184,6 +198,7 @@ function ResumeContainer( {resumeItems} ){
         {resumeItems.map(item => (
           <ItemContainer key={item.id} item={item} className="resume"/>
         ))}
+      
         </div>
       </div>
     );
@@ -253,10 +268,10 @@ export default function App() {
 
   const [resumeItems, setResumeItems] = useState(() => {
     const savedResumeItems = localStorage.getItem("resumeItems");
-
+    
     return savedResumeItems
-      ? JSON.parse(savedResumeItems)
-      : "";
+    ? JSON.parse(savedResumeItems)
+    : ITEMS;
     
   })
 
@@ -298,6 +313,12 @@ export default function App() {
 
   function RemoveItem(item) {
     setResumeItems(prevItems => 
+      prevItems.filter(i => i.id !== item.id));
+  }
+
+  function DeleteItem(item) {
+    RemoveItem(item);
+    setItems( prevItems => 
       prevItems.filter(i => i.id !== item.id));
   }
 
@@ -347,6 +368,7 @@ export default function App() {
         onAddNewItem={AddNewItem}
         onAddItem={AddItem}
         onRemoveItem={RemoveItem}
+        onDeleteItem={DeleteItem}
       />
     </div>
   );

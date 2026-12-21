@@ -9,6 +9,15 @@
   width: 100%;
 }
 
+.deleteBtn {
+  display: flex;
+  height: auto;
+  width: auto;
+  flex-shrink: 0;
+  justify-content: center;
+  margin-right: 14px;
+}
+
 .removeBtn {
   display: flex;
   height: auto;
@@ -43,6 +52,11 @@
 }
 
 .remove {
+  width: 25px;
+  height: 25px;
+}
+
+.delete {
   width: 25px;
   height: 25px;
 }
