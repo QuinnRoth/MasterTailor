@@ -1,7 +1,7 @@
 
 import express from "express";
 import dotenv from "dotenv";
-import { GoogleGenAI } from "@google/genai";
+import Groq from "groq-sdk";
 
 dotenv.config();
 
@@ -15,9 +15,7 @@ const PORT = 3001;
 
 app.use(express.json());
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY
-});
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY })
 
 const prompt = `
 You are a resume tailoring assistant.
@@ -51,32 +49,38 @@ app.post("/api/tailor-resume", async (req, res) => {
       ${JSON.stringify(items)}
     `;
 
-    const interaction = await ai.interactions.create({
-      model: "gemini-4-hydrogen",
-      input,
-      generation_config:{
-        thinking_level: "low",
-      },
-      system_instruction: prompt,
+    const interaction = await groq.chat.completions.create({
+      model: "openai/gpt-oss-120b",
+      messages: [
+        { role: "system", content: prompt},
+        {
+          role: "user",
+          content: input
+        },
+      ],
       response_format: {
-        type: "text",
-        mime_type: "application/json",
-        schema: {
-          type: "object",
-          properties: {
-            id: {
-              type: "array",
-              items: {
-                type: "integer"
+        type: "json_schema",
+        json_schema: {
+          name: "resume_rank",
+          strict: true,
+          schema: {
+            type: "object",
+            properties: {
+              id: {
+                type: "array",
+                items: {
+                  type: "integer"
+                }
               }
-            }
-          },
-          required: ["id"]
+            },
+            required: ["id"],
+            additionalProperties: false
+          }
         }
       }
     });
 
-    const result = JSON.parse(interaction.output_text);
+    const result = JSON.parse(interaction.choices[0].message.content || "{}");
 
     const validIds = new Set(items.map(item => item.id));
     const filteredIds = result.id.filter(
@@ -86,7 +90,7 @@ app.post("/api/tailor-resume", async (req, res) => {
     res.json({ ids: filteredIds });
 
   } catch (error) {
-    console.error("Gemini request failed:", error);
+    console.error("Groq request failed:", error);
 
     res.status(500).json({
       error: "Failed to tailor resume."
