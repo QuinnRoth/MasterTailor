@@ -284,9 +284,13 @@ export default function App() {
   }, [resumeItems])
 
   function AddNewItem(item) {
-
-    const dates = `${item.startDate}-${item.endDate}`;
-    
+    let dates = '';
+    if(item.startDate && item.endDate){
+      dates = `${item.startDate}-${item.endDate}`;
+    }
+    else{
+      dates = `${item.startDate}${item.endDate}`
+    }
     const newItem = {
       id: nextId,
       type: item.type,
